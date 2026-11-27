@@ -1,21 +1,10 @@
 import 'package:flutter/material.dart';
-import 'screens/home_screen.dart';
-import 'utils/theme.dart';
+import 'package:flutter_web_plugins/url_strategy.dart';
+import 'app/app.dart';
 
 void main() {
+  // Makes /work/hashfame a real shareable URL on web instead of
+  // /#/work/hashfame. No-op on non-web platforms.
+  usePathUrlStrategy();
   runApp(const PortfolioApp());
-}
-
-class PortfolioApp extends StatelessWidget {
-  const PortfolioApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Ashlin Shalini | Senior Flutter Developer',
-      debugShowCheckedModeBanner: false,
-      theme: AppTheme.theme,
-      home: const HomeScreen(),
-    );
-  }
 }
